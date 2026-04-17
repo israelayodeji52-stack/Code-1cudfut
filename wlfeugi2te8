@@ -1,0 +1,53 @@
+// Initialize a poll variable to a new Map object
+const poll = new Map();
+
+function addOption(option) {
+  if (!option || option.trim() === "") {
+    return 'Option cannot be empty.';
+  }
+  if (poll.has(option)) {
+    return `Option "${option}" already exists.`;
+  }
+  poll.set(option, new Set());
+  return `Option "${option}" added to the poll.`;
+}
+
+function vote(option, voterId) {
+  if (!poll.has(option)) {
+    return `Option "${option}" does not exist.`;
+  }
+  const voters = poll.get(option);
+  if (voters.has(voterId)) {
+    return `Voter ${voterId} has already voted for "${option}".`;
+  }
+  voters.add(voterId);
+  return `Voter ${voterId} voted for "${option}".`;
+}
+
+function displayResults() {
+  // Start with the header and the FIRST newline
+  let resultString = "Poll Results:";
+
+  // Create an array of formatted strings for each option
+  const entries = [];
+  poll.forEach((voters, option) => {
+    // Note: The requirement specifically shows "1 votes" (plural) in the example 
+    // for Morocco, so we won't handle singular/plural logic unless requested.
+    entries.push(`${option}: ${voters.size} votes`);
+  });
+
+  // Join the header with the entries using a newline character
+  return resultString + "\n" + entries.join("\n");
+}
+
+// --- Fulfilling the specific test case data ---
+
+addOption("Turkey");
+addOption("Morocco");
+addOption("Spain");
+
+vote("Turkey", "voter1");
+vote("Turkey", "voter2");
+vote("Morocco", "voter3");
+
+// No votes for Spain as per requirements
